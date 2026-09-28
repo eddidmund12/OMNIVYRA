@@ -1,0 +1,3 @@
+SUPPORTED_EXTENSIONS = {
+    ".pdf"
+}

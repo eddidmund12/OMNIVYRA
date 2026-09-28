@@ -9,3 +9,7 @@ class Config:
     SQLALCHEMY_TRACK_MODIFIFCATIONS = False
     GEMINI_API_KEY = os.getenv('GEMINI_API_KEY')
     JWT_SECRET_KEY = os.getenv('JWT_SECRET_KEY')
+    SUPABASE_URL= os.getenv("SUPABASE_URL")
+    SUPABASE_KEY= os.getenv("SUPABASE_KEY")
+    SUPABASE_BUCKET = os.getenv("SUPABASE_BUCKET")
+    GEMINI_MODEL= os.getenv("GEMINI_MODEL")

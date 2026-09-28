@@ -1,6 +1,6 @@
 from flask import jsonify
 
-def success_respone(message="", data=None, status_code=200):
+def success_response(message="", data=None, status_code=200):
     return jsonify({
         "success": True,
         "message": message,

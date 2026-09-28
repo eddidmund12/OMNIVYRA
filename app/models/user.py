@@ -3,19 +3,20 @@ from flask_login import UserMixin
 from datetime import datetime
 import uuid
 from app.extensions import db, bcrypt
+from app.models.base_model import BaseModel
 
-class User(UserMixin, db.Model):
+class User(UserMixin, BaseModel):
     __tablename__ = 'users'
 
-    id= db.Column(db.UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     full_name= db.Column(db.String(120), nullable=False)
     email= db.Column(db.String(255), unique=True, nullable=False, index=True)
     username= db.Column(db.String(80), unique=True, nullable=True, index=True)
     password_hash= db.Column(db.String(255), nullable=False)
     profile_picture= db.Column(db.String(255), nullable=True)
     is_active= db.Column(db.Boolean, default=False)
-    created_at = db.Column(db.DateTime, default= datetime.utcnow)
-    updated_at = db.Column(db.DateTime, default= datetime.utcnow, onupdate= datetime.utcnow)
+    is_verified = db.Column(db.Boolean, default=False)
+
+    papers= db.relationship("Paper", backref="Owner", lazy=True, cascade="all, delete-orphan")
 
     def __repr__(self):
         return f'<User {self.email}>'
